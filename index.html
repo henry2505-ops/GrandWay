@@ -1,0 +1,3171 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrandWay</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff5c7a, #c94cff, #7a3cff);
+    color: white;
+}
+
+nav {
+    height: 70px;
+    background: rgba(30, 10, 50, 0.78);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-right: auto;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    opacity: 0.7;
+}
+
+.account-name {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.page {
+    display: none;
+    min-height: calc(100vh - 70px);
+    padding: 50px 8%;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    opacity: 0.85;
+}
+
+button.primary {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #8a35c7;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.primary:hover {
+    transform: translateY(-2px);
+}
+
+button.primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    opacity: 0.85;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.job {
+    background: rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.job h3 {
+    margin-bottom: 10px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: rgba(0,0,0,0.25);
+}
+
+.status.open {
+    background: rgba(0,255,150,0.25);
+}
+
+.status.closed {
+    background: rgba(255,80,80,0.25);
+}
+
+.form-box {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(255,255,255,0.13);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+textarea,
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: #222;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.helper {
+    margin-top: 7px;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.error {
+    color: #ffd2d2;
+    margin-top: 10px;
+}
+
+.success {
+    color: #d5ffd9;
+    margin-top: 10px;
+}
+
+.application-card {
+    background: rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.application-card h3 {
+    margin-bottom: 8px;
+}
+
+.rounded-status {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.2);
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.admin-box {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.admin-section {
+    background: rgba(255,255,255,0.13);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-section h2 {
+    margin-bottom: 15px;
+}
+
+.admin-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.admin-buttons button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.department-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.department-button {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.department-button:hover {
+    background: rgba(255,255,255,0.23);
+}
+
+.department-button h3 {
+    margin-bottom: 8px;
+}
+
+.feedback-box {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 18px;
+}
+
+.feedback-item {
+    background: rgba(255,255,255,0.1);
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.feedback-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.empty {
+    opacity: 0.75;
+    padding: 20px 0;
+}
+
+.back-button {
+    margin-bottom: 25px;
+}
+
+.small {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.account-box {
+    max-width: 500px;
+    margin: auto;
+}
+
+.account-switch {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.account-switch button {
+    background: none;
+    border: none;
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.account-info {
+    background: rgba(255,255,255,0.13);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 0 15px;
+        gap: 10px;
+        overflow-x: auto;
+    }
+
+    nav button {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">GrandWay</div>
+
+    <button onclick="showPage('homePage')">
+        Home
+    </button>
+
+    <button onclick="showPage('careersPage')">
+        Careers
+    </button>
+
+    <button onclick="showPage('myApplicationsPage')">
+        My applications
+    </button>
+
+    <button onclick="openAccountPage()">
+        Account
+    </button>
+
+    <button onclick="showPage('adminLoginPage')">
+        Admin
+    </button>
+
+    <span id="navAccountName" class="account-name"></span>
+
+</nav>
+
+
+<!-- HOME -->
+<div id="homePage" class="page active">
+
+    <div class="hero">
+
+        <h1>Welcome to GrandWay</h1>
+
+        <p>
+            Build your future. Join our team.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Announcements</h3>
+
+                <p>
+                    Stay up to date with the latest GrandWay announcements.
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="showPage('announcementsPage')"
+                >
+                    Head to our Announcements
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>QOTD</h3>
+
+                <p>
+                    Check out our latest Question of the Day.
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="showPage('qotdPage')"
+                >
+                    Head to our QOTD
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CAREERS -->
+<div id="careersPage" class="page">
+
+    <h1 class="section-title">
+        Careers
+    </h1>
+
+    <p class="subtitle">
+        Choose a department and start your GrandWay journey.
+    </p>
+
+    <div id="jobsContainer" class="job-grid"></div>
+
+</div>
+
+
+<!-- APPLICATION -->
+<div id="applicationPage" class="page">
+
+    <div class="form-box">
+
+        <button
+            class="primary back-button"
+            onclick="showPage('careersPage')"
+        >
+            Back
+        </button>
+
+        <h1 id="applicationTitle"></h1>
+
+        <p class="subtitle">
+            Complete the application below.
+        </p>
+
+        <form id="applicationForm"></form>
+
+        <button
+            class="primary"
+            onclick="submitApplication()"
+        >
+            Submit Application
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MY APPLICATIONS -->
+<div id="myApplicationsPage" class="page">
+
+    <h1 class="section-title">
+        My Applications
+    </h1>
+
+    <p class="subtitle">
+        View your submitted applications and their results.
+    </p>
+
+    <div id="myApplicationsContainer"></div>
+
+</div>
+
+
+<!-- VIEW APPLICATION -->
+<div id="viewApplicationPage" class="page">
+
+    <div class="form-box">
+
+        <button
+            class="primary back-button"
+            onclick="showPage('myApplicationsPage')"
+        >
+            Back
+        </button>
+
+        <div id="applicationStatus"></div>
+
+        <h1 id="viewApplicationTitle"></h1>
+
+        <p
+            id="viewApplicationInfo"
+            class="small"
+        ></p>
+
+        <div id="viewApplicationAnswers"></div>
+
+        <div id="feedbackArea"></div>
+
+    </div>
+
+</div>
+
+
+<!-- APPLICATIONS SELECTOR -->
+<div id="applicationsPage" class="page">
+
+    <h1 class="section-title">
+        Applications:
+    </h1>
+
+    <p class="subtitle">
+        Select the department you want to see the applications!
+    </p>
+
+    <div
+        id="applicationsDepartmentSelector"
+        class="department-selector"
+    ></div>
+
+    <div id="departmentApplications"></div>
+
+</div>
+
+
+<!-- ANNOUNCEMENTS -->
+<div id="announcementsPage" class="page">
+
+    <h1 class="section-title">
+        Announcements
+    </h1>
+
+    <div id="announcementsContainer"></div>
+
+</div>
+
+
+<!-- QOTD -->
+<div id="qotdPage" class="page">
+
+    <h1 class="section-title">
+        Question of the Day
+    </h1>
+
+    <div id="qotdContainer"></div>
+
+</div>
+
+
+<!-- ACCOUNT LOGIN -->
+<div id="loginPage" class="page">
+
+    <div class="form-box account-box">
+
+        <h1>
+            Login
+        </h1>
+
+        <p class="subtitle">
+            Login to your GrandWay account.
+        </p>
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                id="loginUsername"
+                type="text"
+                autocomplete="username"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+            >
+
+        </div>
+
+
+        <button
+            class="primary"
+            onclick="loginAccount()"
+        >
+            Login
+        </button>
+
+        <p
+            id="loginMessage"
+            class="error"
+        ></p>
+
+
+        <div class="account-switch">
+
+            Don't have an account?
+
+            <button onclick="showPage('registerPage')">
+                Register
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACCOUNT REGISTER -->
+<div id="registerPage" class="page">
+
+    <div class="form-box account-box">
+
+        <h1>
+            Create Account
+        </h1>
+
+        <p class="subtitle">
+            Create your GrandWay account.
+        </p>
+
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                id="registerUsername"
+                type="text"
+                autocomplete="username"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="registerPassword"
+                type="password"
+                autocomplete="new-password"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Confirm Password
+            </label>
+
+            <input
+                id="registerPasswordConfirm"
+                type="password"
+                autocomplete="new-password"
+            >
+
+        </div>
+
+
+        <button
+            class="primary"
+            onclick="registerAccount()"
+        >
+            Create Account
+        </button>
+
+
+        <p
+            id="registerMessage"
+            class="error"
+        ></p>
+
+
+        <div class="account-switch">
+
+            Already have an account?
+
+            <button onclick="showPage('loginPage')">
+                Login
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACCOUNT PAGE -->
+<div id="accountPage" class="page">
+
+    <div class="form-box account-box">
+
+        <h1>
+            My Account
+        </h1>
+
+        <div
+            id="accountInfo"
+            class="account-info"
+        ></div>
+
+        <button
+            class="primary"
+            onclick="logoutAccount()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN LOGIN -->
+<div id="adminLoginPage" class="page">
+
+    <div class="form-box account-box">
+
+        <h1>
+            Admin Login
+        </h1>
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="adminPassword"
+                type="password"
+            >
+
+        </div>
+
+        <button
+            class="primary"
+            onclick="adminLogin()"
+        >
+            Login
+        </button>
+
+        <p
+            id="adminLoginError"
+            class="error"
+        ></p>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+<div id="adminPage" class="page">
+
+    <div class="admin-box">
+
+        <h1 class="section-title">
+            Admin Panel
+        </h1>
+
+        <p class="subtitle">
+            Manage GrandWay.
+        </p>
+
+
+        <!-- JOBS -->
+        <div class="admin-section">
+
+            <h2>
+                Department Status
+            </h2>
+
+            <div id="adminJobs"></div>
+
+        </div>
+
+
+        <!-- APPLICATIONS -->
+        <div class="admin-section">
+
+            <h2>
+                Applications
+            </h2>
+
+            <p class="small">
+                Choose a department to manage its applications.
+            </p>
+
+            <button
+                class="primary"
+                onclick="showPage('applicationsPage')"
+            >
+                Open Applications
+            </button>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+        <div class="admin-section">
+
+            <h2>
+                Application Feedback
+            </h2>
+
+            <div id="adminFeedbackContainer"></div>
+
+        </div>
+
+
+        <!-- ANNOUNCEMENTS -->
+        <div class="admin-section">
+
+            <h2>
+                Create Announcement
+            </h2>
+
+            <div class="form-group">
+
+                <label>
+                    Title
+                </label>
+
+                <input id="announcementTitle">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Announcement
+                </label>
+
+                <textarea id="announcementText"></textarea>
+
+            </div>
+
+            <button
+                class="primary"
+                onclick="createAnnouncement()"
+            >
+                Create Announcement
+            </button>
+
+        </div>
+
+
+        <!-- QOTD -->
+        <div class="admin-section">
+
+            <h2>
+                Create QOTD
+            </h2>
+
+            <div class="form-group">
+
+                <label>
+                    Question
+                </label>
+
+                <textarea id="qotdQuestion"></textarea>
+
+            </div>
+
+            <button
+                class="primary"
+                onclick="createQOTD()"
+            >
+                Create QOTD
+            </button>
+
+            <div id="adminQOTDContainer"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+const departments = [
+    "Human Resources",
+    "Public Relations",
+    "Management",
+    "Supervisor",
+    "Trainer",
+    "Moderation Department",
+    "Director"
+];
+
+
+const questions = {
+
+    "Human Resources": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to join Human Resources?",
+        "Do you have any previous HR experience?",
+        "How would you handle a conflict between two staff members?",
+        "Why should GrandWay choose you?"
+    ],
+
+    "Public Relations": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to join the Public Relations team?",
+        "Do you have any previous Public Relations experience?",
+        "How would you handle a difficult or unhappy community member?",
+        "How would you represent GrandWay professionally?",
+        "Why do you think you would be a good fit for Public Relations?",
+        "How would you rate your English grammar from 1 to 10?",
+        "Grammar Check: Correct this sentence: \"grandway are a amazing group and i want join them because its good\"",
+        "Writing Test: Write a short professional announcement for the GrandWay community."
+    ],
+
+    "Management": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to join Management?",
+        "What leadership experience do you have?",
+        "How would you handle a staff member who is not doing their job?",
+        "What makes a good manager?"
+    ],
+
+    "Supervisor": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to become a Supervisor?",
+        "What does a good Supervisor do?",
+        "How would you handle a staff member breaking the rules?",
+        "How would you keep a team motivated?"
+    ],
+
+    "Trainer": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to become a Trainer?",
+        "Do you have previous training experience?",
+        "How would you teach someone who is struggling?",
+        "What makes a good trainer?"
+    ],
+
+    "Moderation Department": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to join the Moderation Department?",
+        "Do you have any previous moderation experience?",
+        "How would you handle a player who repeatedly breaks the rules?",
+        "How would you stay professional during an argument?",
+        "What makes a good moderator?"
+    ],
+
+    "Director": [
+        "What is your Roblox username?",
+        "What is your Discord username?",
+        "Why do you want to become a Director?",
+        "What leadership experience do you have?",
+        "How would you improve GrandWay?",
+        "How would you handle a serious staff issue?",
+        "Why should GrandWay trust you as a Director?"
+    ]
+
+};
+
+
+const defaultJobStatus = {};
+
+departments.forEach(department => {
+    defaultJobStatus[department] = false;
+});
+
+
+let jobStatus =
+    JSON.parse(
+        localStorage.getItem("grandwayJobStatus")
+    ) || defaultJobStatus;
+
+
+let applications =
+    JSON.parse(
+        localStorage.getItem("grandwayApplications")
+    ) || [];
+
+
+let announcements =
+    JSON.parse(
+        localStorage.getItem("grandwayAnnouncements")
+    ) || [];
+
+
+let qotd =
+    JSON.parse(
+        localStorage.getItem("grandwayQOTD")
+    ) || [];
+
+
+let feedback =
+    JSON.parse(
+        localStorage.getItem("grandwayFeedback")
+    ) || [];
+
+
+let accounts =
+    JSON.parse(
+        localStorage.getItem("grandwayAccounts")
+    ) || [];
+
+
+let currentUser =
+    JSON.parse(
+        localStorage.getItem("grandwayCurrentUser")
+    ) || null;
+
+
+let selectedDepartment = "";
+
+let selectedApplicationIndex = null;
+
+
+/* =========================
+   SAVE
+========================= */
+
+function saveAll() {
+
+    localStorage.setItem(
+        "grandwayJobStatus",
+        JSON.stringify(jobStatus)
+    );
+
+    localStorage.setItem(
+        "grandwayApplications",
+        JSON.stringify(applications)
+    );
+
+    localStorage.setItem(
+        "grandwayAnnouncements",
+        JSON.stringify(announcements)
+    );
+
+    localStorage.setItem(
+        "grandwayQOTD",
+        JSON.stringify(qotd)
+    );
+
+    localStorage.setItem(
+        "grandwayFeedback",
+        JSON.stringify(feedback)
+    );
+
+    localStorage.setItem(
+        "grandwayAccounts",
+        JSON.stringify(accounts)
+    );
+
+    if (currentUser) {
+
+        localStorage.setItem(
+            "grandwayCurrentUser",
+            JSON.stringify(currentUser)
+        );
+
+    } else {
+
+        localStorage.removeItem(
+            "grandwayCurrentUser"
+        );
+    }
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+
+    const page =
+        document.getElementById(pageId);
+
+
+    if (page) {
+        page.classList.add("active");
+    }
+
+
+    if (pageId === "careersPage") {
+        loadJobs();
+    }
+
+
+    if (pageId === "myApplicationsPage") {
+
+        if (!currentUser) {
+
+            showPage("loginPage");
+
+            return;
+        }
+
+        loadMyApplications();
+    }
+
+
+    if (pageId === "announcementsPage") {
+        loadAnnouncements();
+    }
+
+
+    if (pageId === "qotdPage") {
+        loadQOTD();
+    }
+
+
+    if (pageId === "adminPage") {
+        loadAdmin();
+    }
+
+
+    if (pageId === "applicationsPage") {
+        loadApplicationDepartments();
+    }
+
+
+    if (pageId === "accountPage") {
+        loadAccountPage();
+    }
+}
+
+
+/* =========================
+   ACCOUNT SYSTEM
+========================= */
+
+function openAccountPage() {
+
+    if (currentUser) {
+        showPage("accountPage");
+    } else {
+        showPage("loginPage");
+    }
+}
+
+
+function registerAccount() {
+
+    const username =
+        document.getElementById(
+            "registerUsername"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "registerPassword"
+        ).value;
+
+
+    const confirmPassword =
+        document.getElementById(
+            "registerPasswordConfirm"
+        ).value;
+
+
+    const message =
+        document.getElementById(
+            "registerMessage"
+        );
+
+
+    message.textContent = "";
+
+
+    if (!username || !password || !confirmPassword) {
+
+        message.textContent =
+            "Please fill in all fields.";
+
+        return;
+    }
+
+
+    if (username.length < 3) {
+
+        message.textContent =
+            "Your username must contain at least 3 characters.";
+
+        return;
+    }
+
+
+    if (password.length < 6) {
+
+        message.textContent =
+            "Your password must contain at least 6 characters.";
+
+        return;
+    }
+
+
+    if (password !== confirmPassword) {
+
+        message.textContent =
+            "The passwords do not match.";
+
+        return;
+    }
+
+
+    const existing =
+        accounts.find(
+            account =>
+                account.username.toLowerCase() ===
+                username.toLowerCase()
+        );
+
+
+    if (existing) {
+
+        message.textContent =
+            "This username is already taken.";
+
+        return;
+    }
+
+
+    const account = {
+
+        id:
+            "USER-" +
+            Date.now(),
+
+        username:
+            username,
+
+        password:
+            password,
+
+        created:
+            new Date().toLocaleString()
+
+    };
+
+
+    accounts.push(account);
+
+    currentUser = account;
+
+
+    saveAll();
+
+    updateNavigation();
+
+
+    document.getElementById(
+        "registerUsername"
+    ).value = "";
+
+    document.getElementById(
+        "registerPassword"
+    ).value = "";
+
+    document.getElementById(
+        "registerPasswordConfirm"
+    ).value = "";
+
+
+    showPage("homePage");
+
+    alert(
+        "Your GrandWay account has been created."
+    );
+}
+
+
+function loginAccount() {
+
+    const username =
+        document.getElementById(
+            "loginUsername"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        ).value;
+
+
+    const message =
+        document.getElementById(
+            "loginMessage"
+        );
+
+
+    message.textContent = "";
+
+
+    const account =
+        accounts.find(
+            item =>
+                item.username.toLowerCase() ===
+                username.toLowerCase() &&
+                item.password === password
+        );
+
+
+    if (!account) {
+
+        message.textContent =
+            "Incorrect username or password.";
+
+        return;
+    }
+
+
+    currentUser = account;
+
+    saveAll();
+
+    updateNavigation();
+
+
+    document.getElementById(
+        "loginUsername"
+    ).value = "";
+
+    document.getElementById(
+        "loginPassword"
+    ).value = "";
+
+
+    showPage("homePage");
+}
+
+
+function logoutAccount() {
+
+    currentUser = null;
+
+    saveAll();
+
+    updateNavigation();
+
+    showPage("homePage");
+}
+
+
+function loadAccountPage() {
+
+    const container =
+        document.getElementById(
+            "accountInfo"
+        );
+
+
+    if (!currentUser) {
+
+        showPage("loginPage");
+
+        return;
+    }
+
+
+    container.innerHTML = `
+
+        <h2>
+            ${escapeHtml(currentUser.username)}
+        </h2>
+
+        <p style="margin-top:10px;">
+            Account ID:
+            ${escapeHtml(currentUser.id)}
+        </p>
+
+        <p class="small" style="margin-top:8px;">
+            Account created:
+            ${escapeHtml(currentUser.created)}
+        </p>
+
+    `;
+}
+
+
+function updateNavigation() {
+
+    const name =
+        document.getElementById(
+            "navAccountName"
+        );
+
+
+    if (currentUser) {
+
+        name.textContent =
+            "Logged in as " +
+            currentUser.username;
+
+    } else {
+
+        name.textContent =
+            "Not logged in";
+    }
+}
+
+
+/* =========================
+   CAREERS
+========================= */
+
+function loadJobs() {
+
+    const container =
+        document.getElementById(
+            "jobsContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    departments.forEach(department => {
+
+        const isOpen =
+            jobStatus[department];
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className =
+            "job";
+
+
+        div.innerHTML = `
+
+            <h3>
+                ${escapeHtml(department)}
+            </h3>
+
+            <p>
+                Join the ${escapeHtml(department)}
+                team at GrandWay.
+            </p>
+
+            <span
+                class="status ${isOpen ? "open" : "closed"}"
+            >
+                ${isOpen ? "Open" : "Closed"}
+            </span>
+
+            <br>
+
+            <button
+                class="primary"
+                ${!isOpen ? "disabled" : ""}
+                onclick="startApplication('${escapeHtml(department)}')"
+            >
+                View and apply
+            </button>
+
+        `;
+
+
+        container.appendChild(div);
+
+    });
+}
+
+
+function startApplication(department) {
+
+    if (!currentUser) {
+
+        alert(
+            "You need a GrandWay account before applying."
+        );
+
+        showPage("loginPage");
+
+        return;
+    }
+
+
+    if (!jobStatus[department]) {
+
+        alert(
+            "This department is currently closed."
+        );
+
+        return;
+    }
+
+
+    if (!canApply(department)) {
+
+        alert(
+            "You cannot apply for this department right now."
+        );
+
+        return;
+    }
+
+
+    selectedDepartment =
+        department;
+
+
+    createApplicationForm();
+
+    showPage("applicationPage");
+}
+
+
+/* =========================
+   APPLICATION FORM
+========================= */
+
+function createApplicationForm() {
+
+    const form =
+        document.getElementById(
+            "applicationForm"
+        );
+
+
+    document.getElementById(
+        "applicationTitle"
+    ).textContent =
+        selectedDepartment +
+        " Application";
+
+
+    form.innerHTML = "";
+
+
+    questions[selectedDepartment].forEach(
+        (question, index) => {
+
+            const group =
+                document.createElement("div");
+
+
+            group.className =
+                "form-group";
+
+
+            group.innerHTML = `
+
+                <label>
+                    ${index + 1}.
+                    ${escapeHtml(question)}
+                </label>
+
+                <textarea
+                    id="answer-${index}"
+                    oninput="updateWordCount(${index})"
+                ></textarea>
+
+                <div
+                    class="helper"
+                    id="helper-${index}"
+                >
+                    Please write your answer.
+                </div>
+
+            `;
+
+
+            form.appendChild(group);
+
+        }
+    );
+}
+
+
+function updateWordCount(index) {
+
+    const textarea =
+        document.getElementById(
+            "answer-" + index
+        );
+
+
+    const helper =
+        document.getElementById(
+            "helper-" + index
+        );
+
+
+    const text =
+        textarea.value.trim();
+
+
+    if (!text) {
+
+        helper.textContent =
+            "Please write your answer.";
+
+        return;
+    }
+
+
+    const words =
+        text
+            .split(/\s+/)
+            .filter(word => word.length > 0)
+            .length;
+
+
+    if (words <= 4) {
+
+        helper.textContent =
+            `This are ${words} words. Please write a little more.`;
+
+    } else if (words <= 15) {
+
+        helper.textContent =
+            `This are ${words} words. Try more!`;
+
+    } else if (words <= 19) {
+
+        helper.textContent =
+            `This are ${words} words. You're getting there — try to give a little more detail.`;
+
+    } else if (words <= 200) {
+
+        helper.textContent =
+            `This are ${words} words. Great answer! You've provided a good amount of detail.`;
+
+    } else {
+
+        helper.textContent =
+            `This are ${words} words. Excellent detail!`;
+    }
+}
+
+
+function submitApplication() {
+
+    if (!currentUser) {
+
+        alert(
+            "You need to be logged in."
+        );
+
+        showPage("loginPage");
+
+        return;
+    }
+
+
+    const answers = [];
+
+
+    for (
+        let i = 0;
+        i < questions[selectedDepartment].length;
+        i++
+    ) {
+
+        const answer =
+            document.getElementById(
+                "answer-" + i
+            ).value.trim();
+
+
+        if (!answer) {
+
+            alert(
+                "Please answer all questions before submitting."
+            );
+
+            return;
+        }
+
+
+        answers.push(answer);
+    }
+
+
+    const application = {
+
+        id:
+            "GW-" +
+            Date.now(),
+
+        userId:
+            currentUser.id,
+
+        username:
+            currentUser.username,
+
+        department:
+            selectedDepartment,
+
+        answers:
+            answers,
+
+        date:
+            new Date().toLocaleString(),
+
+        status:
+            "Application Sended",
+
+        applicationAccess:
+            "pending"
+
+    };
+
+
+    applications.push(application);
+
+    saveAll();
+
+
+    alert(
+        "Your application has been submitted."
+    );
+
+
+    showPage("myApplicationsPage");
+}
+
+
+function canApply(department) {
+
+    if (!currentUser) {
+        return false;
+    }
+
+
+    const departmentApplications =
+        applications.filter(
+            app =>
+                app.userId === currentUser.id &&
+                app.department === department
+        );
+
+
+    if (
+        departmentApplications.length === 0
+    ) {
+        return true;
+    }
+
+
+    const latest =
+        departmentApplications[
+            departmentApplications.length - 1
+        ];
+
+
+    if (
+        latest.applicationAccess ===
+        "blacklist"
+    ) {
+        return false;
+    }
+
+
+    if (
+        latest.applicationAccess ===
+        "reapply"
+    ) {
+        return true;
+    }
+
+
+    if (
+        latest.applicationAccess ===
+        "no-reapply"
+    ) {
+        return false;
+    }
+
+
+    return false;
+}
+
+
+/* =========================
+   MY APPLICATIONS
+========================= */
+
+function loadMyApplications() {
+
+    const container =
+        document.getElementById(
+            "myApplicationsContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (!currentUser) {
+
+        showPage("loginPage");
+
+        return;
+    }
+
+
+    const myApplications =
+        applications.filter(
+            application =>
+                application.userId ===
+                currentUser.id
+        );
+
+
+    if (myApplications.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="application-card">
+
+                <p class="empty">
+                    You have no applications yet.
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="showPage('careersPage')"
+                >
+                    Browse Careers
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    myApplications.forEach(
+        application => {
+
+            const index =
+                applications.indexOf(
+                    application
+                );
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "application-card";
+
+
+            div.innerHTML = `
+
+                <h3>
+                    ${escapeHtml(application.department)}
+                </h3>
+
+                <p>
+                    Application ID:
+                    ${escapeHtml(application.id)}
+                </p>
+
+                <p>
+                    Status:
+                    <strong>
+                        ${escapeHtml(application.status)}
+                    </strong>
+                </p>
+
+                <p class="small">
+                    ${escapeHtml(application.date)}
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="viewApplication(${index})"
+                >
+                    View Application
+                </button>
+
+            `;
+
+
+            container.appendChild(div);
+
+        }
+    );
+}
+
+
+/* =========================
+   VIEW APPLICATION
+========================= */
+
+function viewApplication(index) {
+
+    const application =
+        applications[index];
+
+
+    if (!currentUser) {
+
+        showPage("loginPage");
+
+        return;
+    }
+
+
+    if (
+        application.userId !==
+        currentUser.id
+    ) {
+
+        alert(
+            "You cannot view another user's application."
+        );
+
+        showPage("myApplicationsPage");
+
+        return;
+    }
+
+
+    selectedApplicationIndex =
+        index;
+
+
+    const statusBox =
+        document.getElementById(
+            "applicationStatus"
+        );
+
+
+    statusBox.innerHTML = `
+
+        <div class="rounded-status">
+            ${escapeHtml(application.status)}
+        </div>
+
+    `;
+
+
+    document.getElementById(
+        "viewApplicationTitle"
+    ).textContent =
+        application.department;
+
+
+    document.getElementById(
+        "viewApplicationInfo"
+    ).textContent =
+        `Application ID: ${application.id} • ${application.date}`;
+
+
+    const answersContainer =
+        document.getElementById(
+            "viewApplicationAnswers"
+        );
+
+
+    answersContainer.innerHTML = "";
+
+
+    application.answers.forEach(
+        (answer, index) => {
+
+            const box =
+                document.createElement("div");
+
+
+            box.className =
+                "application-card";
+
+
+            box.innerHTML = `
+
+                <strong>
+                    ${index + 1}.
+                    ${escapeHtml(
+                        questions[
+                            application.department
+                        ][index]
+                    )}
+                </strong>
+
+                <p style="margin-top:10px;">
+                    ${escapeHtml(answer)}
+                </p>
+
+            `;
+
+
+            answersContainer.appendChild(box);
+
+        }
+    );
+
+
+    loadFeedbackArea(application);
+
+    showPage("viewApplicationPage");
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+function loadFeedbackArea(application) {
+
+    const area =
+        document.getElementById(
+            "feedbackArea"
+        );
+
+
+    area.innerHTML = "";
+
+
+    if (
+        application.status !== "Accepted" &&
+        application.status !== "Rejected"
+    ) {
+        return;
+    }
+
+
+    const existingFeedback =
+        feedback.find(
+            item =>
+                item.applicationId ===
+                application.id
+        );
+
+
+    if (existingFeedback) {
+
+        area.innerHTML = `
+
+            <div class="feedback-box">
+
+                <h2>
+                    Results Feedback
+                </h2>
+
+                <p class="small">
+                    Thank you for your feedback.
+                </p>
+
+                <div class="application-card">
+                    ${escapeHtml(
+                        existingFeedback.text
+                    )}
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    area.innerHTML = `
+
+        <div class="feedback-box">
+
+            <h2>
+                Results Feedback
+            </h2>
+
+            <p style="margin-top:8px;">
+                How was your experience with the application process?
+            </p>
+
+            <div
+                class="form-group"
+                style="margin-top:20px;"
+            >
+
+                <textarea
+                    id="resultFeedback"
+                    placeholder="Write your feedback here..."
+                ></textarea>
+
+            </div>
+
+            <button
+                class="primary"
+                onclick="submitFeedback('${application.id}')"
+            >
+                Send Feedback
+            </button>
+
+        </div>
+
+    `;
+}
+
+
+function submitFeedback(applicationId) {
+
+    if (!currentUser) {
+        return;
+    }
+
+
+    const application =
+        applications.find(
+            app =>
+                app.id ===
+                applicationId
+        );
+
+
+    if (!application) {
+        return;
+    }
+
+
+    if (
+        application.userId !==
+        currentUser.id
+    ) {
+
+        alert(
+            "You cannot submit feedback for another user's application."
+        );
+
+        return;
+    }
+
+
+    const textarea =
+        document.getElementById(
+            "resultFeedback"
+        );
+
+
+    if (!textarea) {
+        return;
+    }
+
+
+    const text =
+        textarea.value.trim();
+
+
+    if (!text) {
+
+        alert(
+            "Please write some feedback first."
+        );
+
+        return;
+    }
+
+
+    feedback.push({
+
+        applicationId:
+            applicationId,
+
+        userId:
+            currentUser.id,
+
+        username:
+            currentUser.username,
+
+        text:
+            text,
+
+        date:
+            new Date().toLocaleString()
+
+    });
+
+
+    saveAll();
+
+
+    alert(
+        "Thank you for your feedback!"
+    );
+
+
+    viewApplication(
+        selectedApplicationIndex
+    );
+}
+
+
+/* =========================
+   APPLICATION DEPARTMENTS
+========================= */
+
+function loadApplicationDepartments() {
+
+    const selector =
+        document.getElementById(
+            "applicationsDepartmentSelector"
+        );
+
+
+    selector.innerHTML = "";
+
+
+    departments.forEach(
+        department => {
+
+            const button =
+                document.createElement("button");
+
+
+            button.className =
+                "department-button";
+
+
+            button.innerHTML = `
+
+                <h3>
+                    ${escapeHtml(department)}
+                </h3>
+
+                <p>
+                    View applications for this department.
+                </p>
+
+            `;
+
+
+            button.onclick = () =>
+                showDepartmentApplications(
+                    department
+                );
+
+
+            selector.appendChild(button);
+
+        }
+    );
+
+
+    document.getElementById(
+        "departmentApplications"
+    ).innerHTML = "";
+}
+
+
+function showDepartmentApplications(
+    department
+) {
+
+    const container =
+        document.getElementById(
+            "departmentApplications"
+        );
+
+
+    const departmentApplications =
+        applications.filter(
+            app =>
+                app.department ===
+                department
+        );
+
+
+    container.innerHTML = `
+
+        <div
+            class="admin-section"
+            style="margin-top:30px;"
+        >
+
+            <h2>
+                ${escapeHtml(department)}
+            </h2>
+
+            ${
+                departmentApplications.length === 0
+                ? `<p class="empty">No applications yet.</p>`
+                : ""
+            }
+
+        </div>
+
+    `;
+
+
+    departmentApplications.forEach(
+        application => {
+
+            const originalIndex =
+                applications.indexOf(
+                    application
+                );
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "application-card";
+
+
+            div.innerHTML = `
+
+                <h3>
+                    ${escapeHtml(application.username)}
+                </h3>
+
+                <p>
+                    Application ID:
+                    ${escapeHtml(application.id)}
+                </p>
+
+                <p>
+                    Status:
+                    <strong>
+                        ${escapeHtml(application.status)}
+                    </strong>
+                </p>
+
+                <p class="small">
+                    ${escapeHtml(application.date)}
+                </p>
+
+                <div class="admin-buttons">
+
+                    <button
+                        onclick="changeStatus(${originalIndex}, 'Under Review')"
+                    >
+                        Under Review
+                    </button>
+
+                    <button
+                        onclick="changeStatus(${originalIndex}, 'Making Results')"
+                    >
+                        Making Results
+                    </button>
+
+                    <button
+                        onclick="changeStatus(${originalIndex}, 'Accepted')"
+                    >
+                        Accept
+                    </button>
+
+                    <button
+                        onclick="changeStatus(${originalIndex}, 'Rejected')"
+                    >
+                        Reject
+                    </button>
+
+                    <button
+                        onclick="enableReapply(${originalIndex})"
+                    >
+                        Re-apply
+                    </button>
+
+                    <button
+                        onclick="disableReapply(${originalIndex})"
+                    >
+                        No Re-apply
+                    </button>
+
+                    <button
+                        onclick="blacklistApplication(${originalIndex})"
+                    >
+                        Application Blacklist
+                    </button>
+
+                    <button
+                        onclick="deleteApplication(${originalIndex})"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(div);
+
+        }
+    );
+}
+
+
+/* =========================
+   ADMIN
+========================= */
+
+function adminLogin() {
+
+    const password =
+        document.getElementById(
+            "adminPassword"
+        ).value;
+
+
+    if (
+        password ===
+        "GrandWay123"
+    ) {
+
+        document.getElementById(
+            "adminPassword"
+        ).value = "";
+
+
+        document.getElementById(
+            "adminLoginError"
+        ).textContent = "";
+
+
+        showPage("adminPage");
+
+    } else {
+
+        document.getElementById(
+            "adminLoginError"
+        ).textContent =
+            "Incorrect password.";
+
+    }
+}
+
+
+function loadAdmin() {
+
+    loadAdminJobs();
+
+    loadAdminFeedback();
+
+    loadAdminQOTD();
+}
+
+
+function loadAdminJobs() {
+
+    const container =
+        document.getElementById(
+            "adminJobs"
+        );
+
+
+    container.innerHTML = "";
+
+
+    departments.forEach(
+        department => {
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "application-card";
+
+
+            div.innerHTML = `
+
+                <h3>
+                    ${escapeHtml(department)}
+                </h3>
+
+                <p>
+                    Status:
+                    ${
+                        jobStatus[department]
+                        ? "Open"
+                        : "Closed"
+                    }
+                </p>
+
+                <div class="admin-buttons">
+
+                    <button
+                        onclick="setJobStatus('${escapeHtml(department)}', true)"
+                    >
+                        Open
+                    </button>
+
+                    <button
+                        onclick="setJobStatus('${escapeHtml(department)}', false)"
+                    >
+                        Close
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(div);
+
+        }
+    );
+}
+
+
+function setJobStatus(
+    department,
+    status
+) {
+
+    jobStatus[department] =
+        status;
+
+
+    saveAll();
+
+    loadAdminJobs();
+
+    loadJobs();
+}
+
+
+function changeStatus(
+    index,
+    status
+) {
+
+    applications[index].status =
+        status;
+
+
+    applications[index].applicationAccess =
+        "pending";
+
+
+    saveAll();
+
+
+    loadApplicationDepartments();
+
+    loadAdminFeedback();
+
+
+    alert(
+        "Application status updated."
+    );
+}
+
+
+function enableReapply(index) {
+
+    applications[index].applicationAccess =
+        "reapply";
+
+
+    applications[index].status =
+        "Rejected";
+
+
+    saveAll();
+
+
+    loadApplicationDepartments();
+
+
+    alert(
+        "Re-apply has been enabled."
+    );
+}
+
+
+function disableReapply(index) {
+
+    applications[index].applicationAccess =
+        "no-reapply";
+
+
+    saveAll();
+
+
+    loadApplicationDepartments();
+
+
+    alert(
+        "Re-apply has been disabled."
+    );
+}
+
+
+function blacklistApplication(index) {
+
+    applications[index].applicationAccess =
+        "blacklist";
+
+
+    applications[index].status =
+        "Rejected";
+
+
+    saveAll();
+
+
+    loadApplicationDepartments();
+
+
+    alert(
+        "This applicant has been permanently blacklisted from this department."
+    );
+}
+
+
+function deleteApplication(index) {
+
+    if (
+        !confirm(
+            "Delete this application?"
+        )
+    ) {
+        return;
+    }
+
+
+    const applicationId =
+        applications[index].id;
+
+
+    applications.splice(
+        index,
+        1
+    );
+
+
+    feedback =
+        feedback.filter(
+            item =>
+                item.applicationId !==
+                applicationId
+        );
+
+
+    saveAll();
+
+
+    loadApplicationDepartments();
+
+    loadAdminFeedback();
+}
+
+
+/* =========================
+   ADMIN FEEDBACK
+========================= */
+
+function loadAdminFeedback() {
+
+    const container =
+        document.getElementById(
+            "adminFeedbackContainer"
+        );
+
+
+    if (!container) {
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    if (feedback.length === 0) {
+
+        container.innerHTML =
+            `<p class="empty">No feedback has been submitted yet.</p>`;
+
+        return;
+    }
+
+
+    feedback.forEach(
+        item => {
+
+            const application =
+                applications.find(
+                    app =>
+                        app.id ===
+                        item.applicationId
+                );
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "feedback-item";
+
+
+            div.innerHTML = `
+
+                <strong>
+                    ${application
+                        ? escapeHtml(application.department)
+                        : "Deleted Application"
+                    }
+                </strong>
+
+                <p class="small">
+                    User:
+                    ${escapeHtml(
+                        item.username || "Unknown"
+                    )}
+                </p>
+
+                <p class="small">
+                    Application:
+                    ${escapeHtml(item.applicationId)}
+                </p>
+
+                <p style="margin-top:8px;">
+                    ${escapeHtml(item.text)}
+                </p>
+
+                <p class="small" style="margin-top:8px;">
+                    ${escapeHtml(item.date)}
+                </p>
+
+            `;
+
+
+            container.appendChild(div);
+
+        }
+    );
+}
+
+
+/* =========================
+   ANNOUNCEMENTS
+========================= */
+
+function createAnnouncement() {
+
+    const title =
+        document.getElementById(
+            "announcementTitle"
+        ).value.trim();
+
+
+    const text =
+        document.getElementById(
+            "announcementText"
+        ).value.trim();
+
+
+    if (!title || !text) {
+
+        alert(
+            "Please fill in all fields."
+        );
+
+        return;
+    }
+
+
+    announcements.push({
+
+        title:
+            title,
+
+        text:
+            text,
+
+        date:
+            new Date().toLocaleString()
+
+    });
+
+
+    saveAll();
+
+
+    document.getElementById(
+        "announcementTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "announcementText"
+    ).value = "";
+
+
+    alert(
+        "Announcement created."
+    );
+}
+
+
+function loadAnnouncements() {
+
+    const container =
+        document.getElementById(
+            "announcementsContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (announcements.length === 0) {
+
+        container.innerHTML =
+            `<p class="empty">No announcements yet.</p>`;
+
+        return;
+    }
+
+
+    announcements
+        .slice()
+        .reverse()
+        .forEach(
+            announcement => {
+
+                const div =
+                    document.createElement("div");
+
+
+                div.className =
+                    "application-card";
+
+
+                div.innerHTML = `
+
+                    <h2>
+                        ${escapeHtml(
+                            announcement.title
+                        )}
+                    </h2>
+
+                    <p style="margin-top:10px;">
+                        ${escapeHtml(
+                            announcement.text
+                        )}
+                    </p>
+
+                    <p
+                        class="small"
+                        style="margin-top:12px;"
+                    >
+                        ${escapeHtml(
+                            announcement.date
+                        )}
+                    </p>
+
+                `;
+
+
+                container.appendChild(div);
+
+            }
+        );
+}
+
+
+/* =========================
+   QOTD
+========================= */
+
+function createQOTD() {
+
+    const question =
+        document.getElementById(
+            "qotdQuestion"
+        ).value.trim();
+
+
+    if (!question) {
+
+        alert(
+            "Please enter a question."
+        );
+
+        return;
+    }
+
+
+    qotd.push({
+
+        question:
+            question,
+
+        number:
+            qotd.length + 1,
+
+        date:
+            new Date().toLocaleString()
+
+    });
+
+
+    saveAll();
+
+
+    document.getElementById(
+        "qotdQuestion"
+    ).value = "";
+
+
+    loadAdminQOTD();
+
+
+    alert(
+        "QOTD created."
+    );
+}
+
+
+function loadQOTD() {
+
+    const container =
+        document.getElementById(
+            "qotdContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (qotd.length === 0) {
+
+        container.innerHTML =
+            `<p class="empty">No QOTD yet.</p>`;
+
+        return;
+    }
+
+
+    qotd
+        .slice()
+        .reverse()
+        .forEach(item => {
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "application-card";
+
+
+            div.innerHTML = `
+
+                <h2>
+                    QOTD - ${item.number}
+                </h2>
+
+                <p style="margin-top:12px;">
+                    ${escapeHtml(
+                        item.question
+                    )}
+                </p>
+
+            `;
+
+
+            container.appendChild(div);
+
+        });
+}
+
+
+function loadAdminQOTD() {
+
+    const container =
+        document.getElementById(
+            "adminQOTDContainer"
+        );
+
+
+    if (!container) {
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    qotd.forEach(
+        (item, index) => {
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "application-card";
+
+
+            div.innerHTML = `
+
+                <h3>
+                    QOTD - ${item.number}
+                </h3>
+
+                <p style="margin-top:8px;">
+                    ${escapeHtml(
+                        item.question
+                    )}
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="deleteQOTD(${index})"
+                >
+                    Delete
+                </button>
+
+            `;
+
+
+            container.appendChild(div);
+
+        }
+    );
+}
+
+
+function deleteQOTD(index) {
+
+    qotd.splice(
+        index,
+        1
+    );
+
+
+    qotd.forEach(
+        (item, index) => {
+
+            item.number =
+                index + 1;
+
+        }
+    );
+
+
+    saveAll();
+
+    loadAdminQOTD();
+
+
+    alert(
+        "QOTD deleted."
+    );
+}
+
+
+/* =========================
+   HTML SECURITY
+========================= */
+
+function escapeHtml(text) {
+
+    return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+/* =========================
+   STARTUP
+========================= */
+
+updateNavigation();
+
+loadJobs();
+
+</script>
+
+</body>
+</html>
+```
